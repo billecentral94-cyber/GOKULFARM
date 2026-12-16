@@ -1,4 +1,4 @@
-import boxPhoto from "@/assets/gokul-box-top.jpg.asset.json";
+import boxPhoto from "@/assets/gokul-box-top.jpg";
 import { differentiators } from "@/content/site";
 
 export function BrandDifference() {
@@ -12,7 +12,7 @@ export function BrandDifference() {
         <figure className="reveal mt-8">
           <div className="overflow-hidden rounded-3xl shadow-soft">
             <img
-              src={boxPhoto.url}
+              src={boxPhoto}
               alt="The GOKUL FARMS grape box with its magenta and green branding"
               width={1222}
               height={810}

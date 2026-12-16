@@ -2,7 +2,7 @@ import { Flame, PackageCheck, QrCode, ShieldCheck, Sparkles, Sprout } from "luci
 import { useState } from "react";
 
 import boxImg from "@/assets/grape-box.jpg";
-import boxPhoto from "@/assets/gokul-box-top.jpg.asset.json";
+import boxPhoto from "@/assets/gokul-box-top.jpg";
 import { BOX_WEIGHT_KG, varieties } from "@/content/site";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
@@ -123,7 +123,7 @@ export function InteractiveBoxInspector() {
             }
           >
             <img
-              src={showInside ? boxImg : boxPhoto.url}
+              src={showInside ? boxImg : boxPhoto}
               alt={
                 showInside
                   ? "Freshly packed red Flame grapes inside a GOKUL FARMS 2 kg box"
