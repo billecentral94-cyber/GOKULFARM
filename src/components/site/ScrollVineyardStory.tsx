@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Sprout } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import heroGrapesImg from "@/assets/hero-grapes.jpg";
-import sceneDelivery from "@/assets/scene-delivery.jpg";
 import sceneHarvest from "@/assets/scene-harvest.jpg";
 import stageAwakening from "@/assets/stage-awakening.jpg";
 import stageClimb from "@/assets/stage-climb.jpg";
+import stageFlowering from "@/assets/stage-flowering.jpg";
+import stageLeafDrop from "@/assets/stage-leafdrop.jpg";
+import stagePruning from "@/assets/stage-pruning.jpg";
 import stageTrellis from "@/assets/stage-trellis.jpg";
+import stageVeraison from "@/assets/stage-veraison.jpg";
 import { Button } from "@/components/ui/button";
 import { BOX_WEIGHT_KG, farmOrigin } from "@/content/site";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -23,60 +25,96 @@ type Chapter = {
   align: "center-right" | "center-left";
   scrim: "radial-dark" | "left-dark";
   focus: string;
+  bokeh: number;
 };
 
 const CHAPTERS: Chapter[] = [
   {
-    id: "bud-break",
+    id: "pruning",
     step: "01",
+    eyebrow: "Dormant Season · Foundation Cut",
+    title: "Pruning",
+    subtitle:
+      "Woody grafted canes are hand-pruned on our Niphad trellis to spark fresh seasonal growth.",
+    src: stagePruning,
+    alt: "Gloved farm hands pruning woody grafted Flame canes on a wire trellis at sunrise",
+    align: "center-right",
+    scrim: "radial-dark",
+    focus: "object-[32%_center]",
+    bokeh: 0.9,
+  },
+  {
+    id: "bud-burst",
+    step: "02",
     eyebrow: "Week 0 · Grafted Flame Climber",
-    title: "Bud Break",
+    title: "Bud Burst",
     subtitle: "Dormant buds swell on our pruned Niphad canes and new climbing shoots emerge.",
     src: stageAwakening,
     alt: "Pruned grafted woody grape climber cane breaking bud in warm golden light",
     align: "center-right",
     scrim: "radial-dark",
     focus: "object-[38%_center]",
+    bokeh: 1.0,
   },
   {
-    id: "trellis-bloom",
-    step: "02",
-    eyebrow: "Weeks 6–8 · Trellis Climber",
-    title: "Trellis & Bloom",
-    subtitle: "Climbing shoots anchor onto the trellis wire as delicate grape blossoms open.",
+    id: "leaf-growth",
+    step: "03",
+    eyebrow: "Weeks 2–5 · Trellis Climber",
+    title: "Leaf Growth",
+    subtitle:
+      "Climbing shoots extend rapidly, unfurling fresh green foliage and tendrils along the wire.",
     src: stageClimb,
     alt: "Young climbing grape shoot wrapping a curling tendril around a trellis wire",
     align: "center-right",
     scrim: "radial-dark",
     focus: "object-[34%_center]",
+    bokeh: 0.8,
+  },
+  {
+    id: "flowering",
+    step: "04",
+    eyebrow: "Weeks 6–8 · Blossom Pollination",
+    title: "Flowering",
+    subtitle:
+      "Delicate green-white flower panicles open beneath the sunlit canopy for pollination.",
+    src: stageFlowering,
+    alt: "Delicate green-white grape flower panicles blooming on bright green shoots in morning light",
+    align: "center-right",
+    scrim: "radial-dark",
+    focus: "object-[32%_center]",
+    bokeh: 0.65,
   },
   {
     id: "fruit-set",
-    step: "03",
+    step: "05",
     eyebrow: "Weeks 10–12 · Canopy Set",
     title: "Fruit Set",
-    subtitle: "Beneath sunlit trellis leaves, fertilized blossoms develop into tiny green berries.",
+    subtitle:
+      "Fertilized blossoms transform into dense clusters of crisp young green Flame berries.",
     src: stageTrellis,
     alt: "Nashik farm overhead trellis canopy with tiny newly set green grape clusters",
     align: "center-left",
     scrim: "left-dark",
     focus: "object-[65%_center]",
+    bokeh: 0.45,
   },
   {
     id: "veraison",
-    step: "04",
-    eyebrow: "Weeks 16–20 · Nashik Sun",
+    step: "06",
+    eyebrow: "Weeks 16–20 · Colour Change",
     title: "Veraison",
-    subtitle: "Flame berries soften and blush deep ruby-crimson as natural sugars develop.",
-    src: heroGrapesImg,
-    alt: "Backlit red Flame grape cluster ripening on our Nashik trellis",
+    subtitle:
+      "Berries soften and blush from green to translucent pink-crimson as natural sugars rise.",
+    src: stageVeraison,
+    alt: "Flame grape cluster transitioning from crisp green to blushing crimson on a Nashik trellis",
     align: "center-left",
     scrim: "left-dark",
-    focus: "object-[72%_center]",
+    focus: "object-[68%_center]",
+    bokeh: 0.4,
   },
   {
     id: "harvest",
-    step: "05",
+    step: "07",
     eyebrow: "Weeks 20–24 · Optimal Ripeness",
     title: "Harvest",
     subtitle: `Hand-snipped at sunrise and packed straight into ${BOX_WEIGHT_KG} kg boxes—zero middlemen.`,
@@ -85,35 +123,39 @@ const CHAPTERS: Chapter[] = [
     align: "center-left",
     scrim: "left-dark",
     focus: "object-[68%_center]",
+    bokeh: 0.35,
   },
   {
-    id: "your-home",
-    step: "06",
-    eyebrow: "Direct Delivery · 140–170 Day Season",
-    title: "Your Home",
-    subtitle: "Pooled by neighbourhood and delivered fresh from our Nashik farm to your doorway.",
-    src: sceneDelivery,
-    alt: "Fresh 2 kg box of red Flame grapes handed directly at an apartment doorway",
+    id: "leaf-drop",
+    step: "08",
+    eyebrow: "Post-Harvest · Natural Rest",
+    title: "Leaf Drop",
+    subtitle: "Golden autumn leaves return nourishment to the soil as the crop enters winter rest.",
+    src: stageLeafDrop,
+    alt: "Golden-amber grape leaves gently falling from overhead trellis canes into dark soil",
     align: "center-left",
     scrim: "left-dark",
     focus: "object-[68%_center]",
+    bokeh: 0.75,
   },
 ];
 
-const STAGE_SEC = 4.6;
+const STAGE_SEC = 4.2;
+const OVERLAP_START = 0.45;
+const TOTAL_PAN_SPAN = 2 - OVERLAP_START;
 
 function clamp(v: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, v));
 }
 
-function smoothstep(e0: number, e1: number, x: number) {
+function smootherstep(e0: number, e1: number, x: number) {
   const t = clamp((x - e0) / (e1 - e0));
-  return t * t * (3 - 2 * t);
+  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
 /**
- * Continuous background film experience tracing a grafted Nashik Flame grapevine
- * from pruned cane bud-break and trellis climbing to harvest and doorstep delivery.
+ * Continuous background film experience tracing the 8-stage annual Flame grape cycle
+ * from dormant pruning and bud burst through flowering, veraison, harvest, and leaf drop.
  */
 export function ScrollVineyardStory() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -173,7 +215,7 @@ export function ScrollVineyardStory() {
       const base = Math.floor(seg) % n;
       const next = (base + 1) % n;
       const frac = seg - Math.floor(seg);
-      const blend = smoothstep(0.62, 0.98, frac);
+      const blend = smootherstep(OVERLAP_START, 1, frac);
 
       const ptr = pointerRef.current;
       ptr.x += (ptr.tx - ptr.x) * 0.08;
@@ -201,11 +243,11 @@ export function ScrollVineyardStory() {
 
         if (img) {
           let age = 0;
-          if (i === base) age = 0.36 + frac;
-          else if (i === next && frac >= 0.62) age = frac - 0.62;
-          const u = clamp(age / 1.36);
-          const scale = reducedMotion ? 1.03 : 1.02 + u * 0.12;
-          const riseY = reducedMotion ? 0 : (0.5 - u) * 16;
+          if (i === base) age = 1 - OVERLAP_START + frac;
+          else if (i === next && frac >= OVERLAP_START) age = frac - OVERLAP_START;
+          const u = clamp(age / TOTAL_PAN_SPAN);
+          const scale = reducedMotion ? 1.03 : 1.02 + u * 0.1;
+          const riseY = reducedMotion ? 0 : (0.5 - u) * 14;
           const px = reducedMotion ? 0 : ptr.x * -14;
           const py = reducedMotion ? 0 : ptr.y * -10;
           img.style.transform = `translate3d(${px.toFixed(1)}px, ${(riseY + py).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
@@ -213,13 +255,13 @@ export function ScrollVineyardStory() {
 
         if (text) {
           let vis = 0;
-          if (i === base) vis = 1 - smoothstep(0.6, 0.82, frac);
-          else if (i === next) vis = smoothstep(0.76, 0.98, frac);
+          if (i === base) vis = 1 - smootherstep(0.48, 0.78, frac);
+          else if (i === next) vis = smootherstep(0.66, 0.96, frac);
           text.style.opacity = vis.toFixed(4);
-          const yShift = reducedMotion ? 0 : (1 - vis) * 18;
+          const yShift = reducedMotion ? 0 : (1 - vis) * 14;
           text.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0)`;
           if (title) {
-            const spacing = reducedMotion ? 0.08 : 0.08 + (1 - vis) * 0.12;
+            const spacing = reducedMotion ? 0.08 : 0.08 + (1 - vis) * 0.1;
             title.style.letterSpacing = `${spacing.toFixed(3)}em`;
           }
         }
@@ -228,15 +270,9 @@ export function ScrollVineyardStory() {
       if (ctx && !reducedMotion) {
         ctx.clearRect(0, 0, cw, ch);
         const t = now * 0.001;
-        // Stronger bokeh glow in dark stages (Bud Break & The Climb), softer sunlit motes later.
-        const darkPhase =
-          base === 0 || base === 1
-            ? base === 1
-              ? 1 - blend * 0.6
-              : 1
-            : base === n - 1
-              ? blend * 0.65
-              : 0.35;
+        const baseBokeh = CHAPTERS[base]?.bokeh ?? 0.5;
+        const nextBokeh = CHAPTERS[next]?.bokeh ?? 0.5;
+        const darkPhase = baseBokeh + (nextBokeh - baseBokeh) * blend;
 
         for (const pt of particles) {
           const pyNorm = (pt.y - t * pt.speedY) % 1;
@@ -315,6 +351,8 @@ export function ScrollVineyardStory() {
               }}
               src={chapter.src}
               alt=""
+              loading="eager"
+              decoding="sync"
               fetchPriority={idx === 0 ? "high" : "auto"}
               className={`size-full object-cover will-change-transform ${chapter.focus}`}
             />
