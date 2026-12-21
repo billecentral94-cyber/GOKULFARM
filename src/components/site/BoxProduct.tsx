@@ -36,7 +36,7 @@ export function BoxProduct() {
           className="aspect-[4/5] size-full object-cover"
         />
       </div>
-      <div>
+      <div id="box-details" className="scroll-mt-20 sm:scroll-mt-24">
         <p className="eyebrow">The box</p>
         <h2 className="mt-3 text-3xl leading-tight font-medium text-primary md:text-4xl">
           The GOKUL FARMS {BOX_WEIGHT_KG} kg grape box

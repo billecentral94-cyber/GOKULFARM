@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { BoxProduct } from "@/components/site/BoxProduct";
 import { PageIntro, SectionHeading } from "@/components/site/SectionHeading";
@@ -23,6 +24,17 @@ export const Route = createFileRoute("/products")({
 });
 
 function Page() {
+  const hash = useLocation({ select: (location) => location.hash });
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.replace(/^#/, "");
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <>
       <PageIntro eyebrow="Our grapes" title="One box. Two kilos. Straight from our vines.">

@@ -68,8 +68,8 @@ function Index() {
         <div>
           <SectionHeading eyebrow="The farm" title="Grown by us, in the grape country of Nashik.">
             GOKUL FARMS is a grape farm in Nashik, Maharashtra. We look after the vines, harvest the
-            fruit and pack every box ourselves. Selling directly to families means the
-            grapes you receive come from one known farm — ours.
+            fruit and pack every box ourselves. Selling directly to families means the grapes you
+            receive come from one known farm — ours.
           </SectionHeading>
           <Button asChild variant="link" className="mt-4 h-auto p-0 text-base text-magenta">
             <Link to="/how-it-works">
@@ -128,11 +128,13 @@ function Index() {
             schedule its delivery.
           </SectionHeading>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            We open one location at a time and add new cities and regions as our network grows. Check whether
-            we deliver to your PIN code.
+            We open one location at a time and add new cities and regions as our network grows.
+            Check whether we deliver to your PIN code.
           </p>
           <Button asChild variant="outline" className="mt-6 rounded-full px-6">
-            <Link to="/delivery">Check delivery availability</Link>
+            <Link to="/products" hash="box-details">
+              Check delivery availability
+            </Link>
           </Button>
         </div>
       </section>

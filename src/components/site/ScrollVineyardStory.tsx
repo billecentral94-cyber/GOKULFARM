@@ -405,7 +405,7 @@ export function ScrollVineyardStory() {
             size="lg"
             className="h-10 rounded-full border-white/30 bg-black/45 px-5 text-[0.7rem] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md hover:bg-white/20 hover:text-white sm:h-11 sm:px-6 sm:text-xs sm:tracking-[0.14em]"
           >
-            <Link to="/products" hash="box">
+            <Link to="/products" hash="box-details">
               Check delivery availability <ArrowRight />
             </Link>
           </Button>
