@@ -7,6 +7,7 @@ import { ContactDetails } from "@/components/site/ContactDetails";
 import { FaqList } from "@/components/site/FaqList";
 import { InteractiveBoxInspector } from "@/components/site/InteractiveBoxInspector";
 import { RouteJourneyExplorer } from "@/components/site/RouteJourneyExplorer";
+import { ScrollLeafCanopyStory } from "@/components/site/ScrollLeafCanopyStory";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Varieties } from "@/components/site/Varieties";
 import { ScrollVineyardStory } from "@/components/site/ScrollVineyardStory";
@@ -60,6 +61,8 @@ function Index() {
           ))}
         </ul>
       </section>
+
+      <ScrollLeafCanopyStory />
 
       <section
         id="our-farm"
