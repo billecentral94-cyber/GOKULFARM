@@ -1,13 +1,4 @@
-import {
-  Flame,
-  PackageCheck,
-  Pause,
-  Play,
-  QrCode,
-  ShieldCheck,
-  Sparkles,
-  Sprout,
-} from "lucide-react";
+import { Flame, PackageCheck, QrCode, ShieldCheck, Sparkles, Sprout } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import boxBottom from "@/assets/box-bottom.jpg";
@@ -89,7 +80,7 @@ function faceShade(nx: number, ny: number, nz: number, rxDeg: number, ryDeg: num
   const z2 = y1 * Math.sin(rx) + z1 * Math.cos(rx);
   // Key light from upper-front-right (Y-up in world corresponds to -Y in CSS)
   const dot = clamp(x2 * 0.38 - y2 * 0.72 + z2 * 0.58, -1, 1);
-  return clamp((0.88 - dot) * 0.19, 0, 0.32);
+  return clamp((0.55 - dot) * 0.09, 0, 0.15);
 }
 
 /**
@@ -105,7 +96,6 @@ export function InteractiveBoxInspector() {
   const [activeId, setActiveId] = useState<string>(HIGHLIGHTS[0]?.id ?? "origin");
   const [tab, setTab] = useState<"details" | "sensory">("details");
   const [showInside, setShowInside] = useState(false);
-  const [paused, setPaused] = useState(false);
 
   const rotRef = useRef({ rx: -21, ry: 28, dragging: false, lx: 0, ly: 0, vx: 0, vy: 0 });
 
@@ -143,7 +133,7 @@ export function InteractiveBoxInspector() {
       const r = rotRef.current;
 
       if (!r.dragging) {
-        if (!reducedMotion && !paused) {
+        if (!reducedMotion) {
           r.ry += dt * 22;
         }
         r.ry += r.vy * dt * 60;
@@ -170,7 +160,7 @@ export function InteractiveBoxInspector() {
 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [paused, reducedMotion, showInside]);
+  }, [reducedMotion, showInside]);
 
   const activeHighlight = HIGHLIGHTS.find((h) => h.id === activeId) ?? HIGHLIGHTS[0];
   const flame = varieties[0];
@@ -271,26 +261,13 @@ export function InteractiveBoxInspector() {
       <div>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <span className="eyebrow">Interactive 3D box</span>
-          <div className="flex items-center gap-2">
-            {showInside ? null : (
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? "Resume 3D rotation" : "Pause 3D rotation"}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-              >
-                {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
-                <span>{paused ? "Spin" : "Pause"}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setShowInside((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-magenta hover:text-magenta"
-            >
-              {showInside ? "View 3D outer box" : "Peek inside the 2 kg pack"}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowInside((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-magenta hover:text-magenta"
+          >
+            {showInside ? "View 3D outer box" : "Peek inside the 2 kg pack"}
+          </button>
         </div>
 
         <div
