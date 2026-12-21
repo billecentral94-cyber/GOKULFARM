@@ -36,7 +36,7 @@ function Page() {
             The journey of a box
           </p>
           <h2 className="mt-3 max-w-2xl text-3xl leading-tight font-medium text-balance md:text-4xl">
-            Five stages between our vines and your home.
+            Five stages between our farm and your home.
           </h2>
           <div className="mt-12">
             <JourneyStages />

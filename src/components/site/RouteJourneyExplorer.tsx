@@ -20,7 +20,7 @@ const STOPS: Stop[] = [
     id: "harvest",
     step: "01",
     place: "Pimpalgaon (B), Nashik",
-    title: "Hand-harvested on our vines",
+    title: "Hand-harvested on our farm",
     body: `Grapes are picked from ${farmOrigin} only when the batch is ready—never sitting in wholesale warehouses.`,
     x: 72,
     y: 165,

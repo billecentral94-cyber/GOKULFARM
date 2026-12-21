@@ -21,7 +21,7 @@ const MORPH_LABEL: Record<MorphState, string> = {
   grapes: "Watch it become GOKUL FARMS",
   transforming: "Transforming…",
   brand: "GOKUL FARMS",
-  returning: "Returning to the vine…",
+  returning: "Returning to the cluster…",
 };
 
 /** "The Living Grape Cluster": the home page hero with the interactive particle sculpture. */

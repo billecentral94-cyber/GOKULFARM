@@ -35,7 +35,7 @@ export function SiteFooter() {
             Farm
           </p>
           <p>Nashik, Maharashtra</p>
-          <p>From our vines to your home</p>
+          <p>From our farm to your home</p>
         </div>
       </div>
       <div className="border-t border-primary-foreground/15">

@@ -13,7 +13,7 @@ import { ScrollVineyardStory } from "@/components/site/ScrollVineyardStory";
 import { Button } from "@/components/ui/button";
 import { testimonials } from "@/content/site";
 
-const TITLE = "GOKUL FARMS — From Our Vines to Your Home";
+const TITLE = "GOKUL FARMS — From Our Farm to Your Home";
 const DESCRIPTION =
   "Fresh grapes from our own Nashik farm, packed in 2 kg boxes and delivered farm-direct to your doorstep. No middlemen.";
 
@@ -67,9 +67,9 @@ function Index() {
       >
         <div>
           <SectionHeading eyebrow="The farm" title="Grown by us, in the grape country of Nashik.">
-            GOKUL FARMS is a grape farm in Nashik, Maharashtra. We look after the vines, harvest the
-            fruit and pack every box ourselves. Selling directly to families means the grapes you
-            receive come from one known farm — ours.
+            GOKUL FARMS is a grape farm in Nashik, Maharashtra. We tend the crop, harvest the fruit
+            and pack every box ourselves. Selling directly to families means the grapes you receive
+            come from one known farm — ours.
           </SectionHeading>
           <Button asChild variant="link" className="mt-4 h-auto p-0 text-base text-magenta">
             <Link to="/how-it-works">
@@ -80,7 +80,7 @@ function Index() {
         <div className="reveal overflow-hidden rounded-3xl shadow-soft">
           <img
             src={farmImg}
-            alt="Rows of grapevines on a farm in Nashik"
+            alt="Rows of grape crops on our farm in Nashik"
             width={1472}
             height={1104}
             loading="lazy"

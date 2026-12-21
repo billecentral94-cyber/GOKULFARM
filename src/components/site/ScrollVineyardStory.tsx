@@ -29,11 +29,11 @@ const CHAPTERS: Chapter[] = [
   {
     id: "bud-break",
     step: "01",
-    eyebrow: "Week 0 · Grafted Flame Vine",
+    eyebrow: "Week 0 · Grafted Flame Climber",
     title: "Bud Break",
-    subtitle: "Dormant buds swell on our pruned Niphad vines and new climbing shoots emerge.",
+    subtitle: "Dormant buds swell on our pruned Niphad canes and new climbing shoots emerge.",
     src: stageAwakening,
-    alt: "Pruned grafted woody grapevine cane breaking bud in warm golden light",
+    alt: "Pruned grafted woody grape climber cane breaking bud in warm golden light",
     align: "center-right",
     scrim: "radial-dark",
     focus: "object-[38%_center]",
@@ -43,9 +43,9 @@ const CHAPTERS: Chapter[] = [
     step: "02",
     eyebrow: "Weeks 6–8 · Trellis Climber",
     title: "Trellis & Bloom",
-    subtitle: "Climbing shoots anchor onto the trellis wire as delicate vineyard blossoms open.",
+    subtitle: "Climbing shoots anchor onto the trellis wire as delicate grape blossoms open.",
     src: stageClimb,
-    alt: "Young climbing grapevine shoot wrapping a curling tendril around a trellis wire",
+    alt: "Young climbing grape shoot wrapping a curling tendril around a trellis wire",
     align: "center-right",
     scrim: "radial-dark",
     focus: "object-[34%_center]",
@@ -57,7 +57,7 @@ const CHAPTERS: Chapter[] = [
     title: "Fruit Set",
     subtitle: "Beneath sunlit trellis leaves, fertilized blossoms develop into tiny green berries.",
     src: stageTrellis,
-    alt: "Nashik vineyard overhead trellis canopy with tiny newly set green grape clusters",
+    alt: "Nashik farm overhead trellis canopy with tiny newly set green grape clusters",
     align: "center-left",
     scrim: "left-dark",
     focus: "object-[65%_center]",
@@ -69,7 +69,7 @@ const CHAPTERS: Chapter[] = [
     title: "Veraison",
     subtitle: "Flame berries soften and blush deep ruby-crimson as natural sugars develop.",
     src: heroGrapesImg,
-    alt: "Backlit red Flame grape cluster ripening on Nashik vines",
+    alt: "Backlit red Flame grape cluster ripening on our Nashik trellis",
     align: "center-left",
     scrim: "left-dark",
     focus: "object-[72%_center]",
@@ -91,7 +91,7 @@ const CHAPTERS: Chapter[] = [
     step: "06",
     eyebrow: "Direct Delivery · 140–170 Day Season",
     title: "Your Home",
-    subtitle: "Pooled by neighbourhood and delivered fresh from our Nashik vines to your doorway.",
+    subtitle: "Pooled by neighbourhood and delivered fresh from our Nashik farm to your doorway.",
     src: sceneDelivery,
     alt: "Fresh 2 kg box of red Flame grapes handed directly at an apartment doorway",
     align: "center-left",
@@ -290,7 +290,7 @@ export function ScrollVineyardStory() {
 
   return (
     <section
-      aria-label="GOKUL FARMS — From grafted Nashik vine to your home"
+      aria-label="GOKUL FARMS — From our Nashik farm to your home"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
         pointerRef.current.tx = 0;

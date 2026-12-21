@@ -52,7 +52,7 @@ const HOTSPOTS: Hotspot[] = [
     x: 76,
     y: 74,
     badge: "Single-Farm Origin",
-    title: "Direct from our own Nashik vines",
+    title: "Direct from our Nashik farm",
     detail:
       "No traders or mixed-lot sourcing. Every box in your neighbourhood shipment is harvested from our own blocks in Niphad, Nashik.",
     icon: Sprout,

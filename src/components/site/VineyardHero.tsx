@@ -41,9 +41,9 @@ const SCENES: FilmScene[] = [
     step: "01",
     label: "Harvest",
     location: "Pimpalgaon (B), Nashik",
-    caption: "Hand-snipped at sunrise on our own Nashik vines",
+    caption: "Hand-snipped at sunrise on our own Nashik farm",
     src: sceneHarvest,
-    alt: "Farmer harvesting translucent red Flame grapes in a sunlit Nashik vineyard",
+    alt: "Farmer harvesting translucent red Flame grapes at our sunlit Nashik farm",
     pan: "in",
   },
   {

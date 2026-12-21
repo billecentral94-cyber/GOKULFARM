@@ -5,7 +5,7 @@ export function BrandDifference() {
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p className="eyebrow">From our vines to your home</p>
+        <p className="eyebrow">From our farm to your home</p>
         <h2 className="mt-3 text-4xl leading-[1.08] font-medium text-primary text-balance md:text-5xl">
           Not Just Another Box of <em className="text-magenta">Grapes.</em>
         </h2>

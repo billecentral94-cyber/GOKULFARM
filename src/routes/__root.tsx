@@ -87,14 +87,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GOKUL FARMS — From Our Vines to Your Home" },
+      { title: "GOKUL FARMS — From Our Farm to Your Home" },
       {
         name: "description",
         content:
           "Fresh grapes from our own Nashik farm, packed in 2 kg boxes and delivered farm-direct to your doorstep.",
       },
       { name: "author", content: "GOKUL FARMS" },
-      { property: "og:title", content: "GOKUL FARMS — From Our Vines to Your Home" },
+      { property: "og:title", content: "GOKUL FARMS — From Our Farm to Your Home" },
       {
         property: "og:description",
         content:

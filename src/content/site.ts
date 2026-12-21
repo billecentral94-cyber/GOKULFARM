@@ -22,7 +22,7 @@ export const varieties: Variety[] = [
   {
     slug: "flame",
     name: "Flame",
-    description: "Our red grape variety, grown and harvested on the GOKUL FARMS vines in Nashik.",
+    description: "Our red grape variety, grown and harvested at GOKUL FARMS in Nashik.",
     priceRangeInr: [400, 500],
     priceNote: "As per market rates",
     available: false,
@@ -43,7 +43,7 @@ export const contact: { phone?: string; whatsapp?: string; email?: string } = {
 /** As printed on the GOKUL FARMS box. */
 export const farmOrigin = "GOKUL FARMS, Pimpalgaon (B), Niphad, Nashik";
 
-export const BRAND_LINE = "From Our Vines to Your Home.";
+export const BRAND_LINE = "From Our Farm to Your Home.";
 
 /** The physical journey of a box, shown on the Delivery page. */
 export const journeyStages = [
@@ -66,7 +66,7 @@ export const journeyStages = [
 export const differentiators = [
   {
     title: "Our own farm produce",
-    body: "Every grape in the box is grown on GOKUL FARMS vines in Nashik.",
+    body: "Every grape in the box is grown at GOKUL FARMS in Nashik.",
   },
   {
     title: "Direct farm-to-customer sourcing",

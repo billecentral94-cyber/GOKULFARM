@@ -37,7 +37,7 @@ function Page() {
 
   return (
     <>
-      <PageIntro eyebrow="Our grapes" title="One box. Two kilos. Straight from our vines.">
+      <PageIntro eyebrow="Our grapes" title="One box. Two kilos. Straight from our farm.">
         Every order is made of GOKUL FARMS 2 kg boxes. Varieties, prices and harvest dates are
         published by the farm each season.
       </PageIntro>
