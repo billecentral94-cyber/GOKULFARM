@@ -14,8 +14,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="container-site flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label="GOKUL FARMS home" className="text-base">
+      <div className="container-site flex h-[4.25rem] items-center justify-between gap-4 sm:h-16">
+        <Link
+          to="/"
+          aria-label="GOKUL FARMS home"
+          className="text-[1.3rem] sm:text-lg lg:text-base"
+        >
           <Wordmark />
         </Link>
 
