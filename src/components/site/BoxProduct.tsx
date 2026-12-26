@@ -30,8 +30,8 @@ export function BoxProduct() {
         <img
           src={boxImg}
           alt="Freshly harvested red Flame grapes in a box"
-          width={1152}
-          height={1440}
+          width={960}
+          height={1280}
           loading="lazy"
           className="aspect-[4/5] size-full object-cover"
         />
