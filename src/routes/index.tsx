@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Sprout, Truck, Users } from "lucide-react";
 
-import farmImg from "@/assets/farm-vineyard.jpg";
 import { BoxProduct } from "@/components/site/BoxProduct";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { FaqList } from "@/components/site/FaqList";
+import { FarmPhotoGallery } from "@/components/site/FarmPhotoGallery";
 import { InteractiveBoxInspector } from "@/components/site/InteractiveBoxInspector";
 import { RouteJourneyExplorer } from "@/components/site/RouteJourneyExplorer";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -77,15 +77,8 @@ function Index() {
             </Link>
           </Button>
         </div>
-        <div className="reveal overflow-hidden rounded-3xl shadow-soft">
-          <img
-            src={farmImg}
-            alt="Rows of grape crops on our farm in Nashik"
-            width={1472}
-            height={1104}
-            loading="lazy"
-            className="aspect-[4/3] size-full object-cover"
-          />
+        <div className="reveal">
+          <FarmPhotoGallery />
         </div>
       </section>
 
